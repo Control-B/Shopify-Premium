@@ -1,0 +1,10 @@
+{
+  "sections": {
+    "main": { "type": "main-cart", "settings": {} },
+    "drawer": { "type": "cart-drawer", "settings": {} },
+    "shipping_progress": { "type": "free-shipping-progress", "settings": {} },
+    "urgency": { "type": "cart-urgency-banner", "settings": {} },
+    "assistant": { "type": "conversion-assistant-callouts", "settings": {} }
+  },
+  "order": ["main", "drawer", "shipping_progress", "urgency", "assistant"]
+}

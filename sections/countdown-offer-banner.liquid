@@ -1,0 +1,28 @@
+<section
+  class="section-shell"
+  aria-label="Countdown offer"
+  style="background: {{ section.settings.background_color }}; color: {{ section.settings.text_color }}; padding-top: {{ section.settings.spacing_top }}px; padding-bottom: {{ section.settings.spacing_bottom }}px;"
+>
+  <p><strong>{{ section.settings.heading }}</strong></p>
+  <p>{{ section.settings.offer_text }}</p>
+  <p data-countdown-target="{{ section.settings.end_date }}">Ends {{ section.settings.end_date }}</p>
+</section>
+
+{% schema %}
+{
+  "name": "Countdown offer banner",
+  "settings": [
+    { "type": "header", "content": "Content" },
+    { "type": "text", "id": "heading", "label": "Heading", "default": "Limited time offer" },
+    { "type": "text", "id": "offer_text", "label": "Offer text", "default": "Free expedited shipping this weekend." },
+    { "type": "text", "id": "end_date", "label": "End date/time text", "default": "2026-12-31 23:59" },
+    { "type": "header", "content": "Colors" },
+    { "type": "color", "id": "background_color", "label": "Background color", "default": "#242628" },
+    { "type": "color", "id": "text_color", "label": "Text color", "default": "#F7F5F2" },
+    { "type": "header", "content": "Spacing" },
+    { "type": "range", "id": "spacing_top", "label": "Top spacing", "min": 0, "max": 120, "step": 4, "default": 16 },
+    { "type": "range", "id": "spacing_bottom", "label": "Bottom spacing", "min": 0, "max": 120, "step": 4, "default": 16 }
+  ],
+  "presets": [{ "name": "Countdown offer banner" }]
+}
+{% endschema %}

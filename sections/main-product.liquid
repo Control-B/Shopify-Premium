@@ -1,0 +1,103 @@
+<section
+  class="section-shell"
+  aria-label="{{ product.title | escape }}"
+  style="background: {{ section.settings.background_color }}; color: {{ section.settings.text_color }}; font-size: {{ section.settings.body_size }}px; padding-top: {{ section.settings.spacing_top }}px; padding-bottom: {{ section.settings.spacing_bottom }}px;"
+>
+  <div class="main-product__layout">
+    <div class="main-product__media">
+      {% if product.media.size > 0 %}
+        {% for media in product.media %}
+          <div>
+            {% case media.media_type %}
+              {% when 'image' %}
+                {{
+                  media
+                  | image_url: width: 1400
+                  | image_tag:
+                    loading: 'lazy',
+                    widths: '400,700,1000,1400',
+                    sizes: '(min-width: 900px) 50vw, 100vw',
+                    alt: product.title
+                }}
+              {% when 'video' %}
+                {{ media | media_tag: controls: true, preload: 'metadata' }}
+              {% when 'external_video' %}
+                {{ media | external_video_tag }}
+              {% when 'model' %}
+                {{ media | model_viewer_tag }}
+            {% endcase %}
+          </div>
+        {% endfor %}
+      {% elsif product.featured_image %}
+        {{
+          product.featured_image
+          | image_url: width: 1400
+          | image_tag:
+            loading: 'eager',
+            widths: '400,700,1000,1400',
+            sizes: '(min-width: 900px) 50vw, 100vw',
+            alt: product.title
+        }}
+      {% endif %}
+    </div>
+
+    <div class="main-product__content">
+      <h1>{{ product.title }}</h1>
+      <div>{{ product.price | money }}</div>
+
+      {% form 'product', product %}
+        <input type="hidden" name="id" value="{{ product.selected_or_first_available_variant.id }}">
+        <button type="submit" aria-label="Add {{ product.title | escape }} to cart">{{ 'products.product.add_to_cart' | t }}</button>
+      {% endform %}
+
+      {% for block in section.blocks %}
+        {% case block.type %}
+          {% when '@app' %}
+            {% render block %}
+          {% when 'fit_guide' %}
+            <details {{ block.shopify_attributes }}>
+              <summary>{{ block.settings.title }}</summary>
+              <div>{{ block.settings.content }}</div>
+            </details>
+          {% when 'trust' %}
+            <p {{ block.shopify_attributes }}>{{ block.settings.text }}</p>
+        {% endcase %}
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Main product",
+  "settings": [
+    { "type": "header", "content": "Typography" },
+    { "type": "range", "id": "body_size", "label": "Body text size", "min": 14, "max": 20, "step": 1, "default": 16 },
+    { "type": "header", "content": "Colors" },
+    { "type": "color", "id": "background_color", "label": "Background color", "default": "#F7F5F2" },
+    { "type": "color", "id": "text_color", "label": "Text color", "default": "#242628" },
+    { "type": "header", "content": "Spacing" },
+    { "type": "range", "id": "spacing_top", "label": "Top spacing", "min": 0, "max": 120, "step": 4, "default": 24 },
+    { "type": "range", "id": "spacing_bottom", "label": "Bottom spacing", "min": 0, "max": 120, "step": 4, "default": 24 }
+  ],
+  "blocks": [
+    { "type": "@app" },
+    {
+      "type": "fit_guide",
+      "name": "Fit / size guide",
+      "settings": [
+        { "type": "text", "id": "title", "label": "Title", "default": "Fit & sizing" },
+        { "type": "richtext", "id": "content", "label": "Guide content", "default": "<p>Use model and garment measurements for confidence.</p>" }
+      ]
+    },
+    {
+      "type": "trust",
+      "name": "Shipping / trust",
+      "settings": [
+        { "type": "text", "id": "text", "label": "Trust message", "default": "Free returns within 30 days." }
+      ]
+    }
+  ],
+  "presets": [{ "name": "Main product" }]
+}
+{% endschema %}

@@ -1,0 +1,33 @@
+<section class="section-shell" aria-label="Product upsells">
+  <h2>{{ section.settings.heading }}</h2>
+  <div>
+    {% for block in section.blocks %}
+      {% assign upsell = all_products[block.settings.product] %}
+      {% if upsell %}
+        <article {{ block.shopify_attributes }}>
+          <a href="{{ upsell.url }}">{{ upsell.title }}</a>
+          <p>{{ upsell.price | money }}</p>
+        </article>
+      {% endif %}
+    {% endfor %}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Product upsell blocks",
+  "settings": [
+    { "type": "text", "id": "heading", "label": "Heading", "default": "Pair with" }
+  ],
+  "blocks": [
+    {
+      "type": "item",
+      "name": "Upsell item",
+      "settings": [
+        { "type": "product", "id": "product", "label": "Product" }
+      ]
+    }
+  ],
+  "presets": [{ "name": "Product upsell blocks" }]
+}
+{% endschema %}

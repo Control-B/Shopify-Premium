@@ -1,0 +1,12 @@
+{
+  "sections": {
+    "main": { "type": "main-product", "settings": {} },
+    "bundles": { "type": "product-bundles", "settings": {} },
+    "upsell": { "type": "product-upsell-blocks", "settings": {} },
+    "materials": { "type": "ingredients-material-tabs", "settings": {} },
+    "shipping": { "type": "shipping-trust-content", "settings": {} },
+    "sticky": { "type": "sticky-atc-bar", "settings": {} },
+    "faq": { "type": "faq-accordion", "settings": {} }
+  },
+  "order": ["main", "bundles", "upsell", "materials", "shipping", "sticky", "faq"]
+}

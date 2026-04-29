@@ -1,0 +1,23 @@
+{
+  "sections": {
+    "marquee": { "type": "editorial-marquee", "settings": {} },
+    "hero": { "type": "cinematic-hero", "settings": {} },
+    "split": { "type": "split-value-hero", "settings": {} },
+    "countdown": { "type": "countdown-offer-banner", "settings": {} },
+    "trust": { "type": "trust-proof-strip", "settings": {} },
+    "features": { "type": "feature-grid-conversion", "settings": {} },
+    "comparison": { "type": "comparison-table", "settings": {} },
+    "stories": { "type": "testimonials-story", "settings": {} },
+    "ugc": { "type": "ugc-gallery", "settings": {} },
+    "look": { "type": "shop-the-look-hotspots", "settings": {} },
+    "hotspot_story": { "type": "image-hotspot-story", "settings": {} },
+    "editorial": { "type": "lookbook-editorial", "settings": {} },
+    "press": { "type": "press-mentions", "settings": {} },
+    "store_locator": { "type": "store-locator-cta", "settings": {} },
+    "featured": { "type": "featured-product", "settings": {} },
+    "assistant": { "type": "ai-concierge-zone", "settings": {} },
+    "guided": { "type": "guided-shopping-assistant", "settings": {} },
+    "video": { "type": "video-presenter-zone", "settings": {} }
+  },
+  "order": ["marquee", "hero", "split", "countdown", "trust", "features", "comparison", "stories", "ugc", "look", "hotspot_story", "editorial", "press", "featured", "assistant", "guided", "video", "store_locator"]
+}

@@ -1,0 +1,28 @@
+{% if predictive_search.performed %}
+  <div role="listbox" aria-label="Predictive search suggestions">
+    {% for product in predictive_search.resources.products limit: 6 %}
+      <article>
+        <a href="{{ product.url }}">{{ product.title }}</a>
+      </article>
+    {% endfor %}
+
+    {% for collection in predictive_search.resources.collections limit: 3 %}
+      <article>
+        <a href="{{ collection.url }}">{{ collection.title }}</a>
+      </article>
+    {% endfor %}
+
+    {% for page in predictive_search.resources.pages limit: 3 %}
+      <article>
+        <a href="{{ page.url }}">{{ page.title }}</a>
+      </article>
+    {% endfor %}
+  </div>
+{% endif %}
+
+{% schema %}
+{
+  "name": "Predictive search",
+  "settings": []
+}
+{% endschema %}

@@ -1,0 +1,53 @@
+<header class="section-shell site-header" role="banner">
+  <div class="header__inner">
+    <a href="{{ routes.root_url }}" class="header__brand">{{ shop.name }}</a>
+
+    <button
+      type="button"
+      class="header__menu-toggle"
+      aria-expanded="false"
+      aria-controls="MobileMenu-{{ section.id }}"
+      data-toggle-target="MobileMenu-{{ section.id }}"
+    >
+      Menu
+    </button>
+
+    <nav class="header__desktop-nav" aria-label="Primary">
+      <ul>
+        {% for block in section.blocks %}
+          <li {{ block.shopify_attributes }}>
+            <a href="{{ block.settings.url }}">{{ block.settings.label }}</a>
+          </li>
+        {% endfor %}
+      </ul>
+    </nav>
+  </div>
+
+  <nav id="MobileMenu-{{ section.id }}" class="header__mobile-nav" aria-label="Primary mobile" hidden>
+    <ul>
+      {% for block in section.blocks %}
+        <li {{ block.shopify_attributes }}>
+          <a href="{{ block.settings.url }}">{{ block.settings.label }}</a>
+        </li>
+      {% endfor %}
+    </ul>
+  </nav>
+</header>
+
+{% schema %}
+{
+  "name": "Header",
+  "settings": [],
+  "blocks": [
+    {
+      "type": "nav_link",
+      "name": "Navigation link",
+      "settings": [
+        { "type": "text", "id": "label", "label": "Label", "default": "Shop" },
+        { "type": "url", "id": "url", "label": "Link" }
+      ]
+    }
+  ],
+  "max_blocks": 8
+}
+{% endschema %}

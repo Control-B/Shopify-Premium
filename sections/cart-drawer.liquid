@@ -1,0 +1,87 @@
+<section
+  class="section-shell"
+  aria-label="Cart drawer"
+  style="background: {{ section.settings.background_color }}; color: {{ section.settings.text_color }}; font-size: {{ section.settings.body_size }}px; padding-top: {{ section.settings.spacing_top }}px; padding-bottom: {{ section.settings.spacing_bottom }}px;"
+>
+  <button
+    type="button"
+    data-toggle-target="CartDrawerPanel-{{ section.id }}"
+    aria-expanded="false"
+    aria-controls="CartDrawerPanel-{{ section.id }}"
+  >
+    Open cart drawer
+  </button>
+
+  <aside
+    id="CartDrawerPanel-{{ section.id }}"
+    class="cart-drawer-panel"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="CartDrawerTitle-{{ section.id }}"
+    data-focus-trap
+    hidden
+  >
+    <div>
+      <h2 id="CartDrawerTitle-{{ section.id }}">Cart</h2>
+      <button
+        type="button"
+        data-toggle-target="CartDrawerPanel-{{ section.id }}"
+        aria-expanded="true"
+        aria-controls="CartDrawerPanel-{{ section.id }}"
+      >
+        Close cart drawer
+      </button>
+    </div>
+    {% if cart.item_count == 0 %}
+      <p>Your cart is empty.</p>
+    {% else %}
+      <p>{{ cart.item_count }} item(s)</p>
+      <p>Total: {{ cart.total_price | money }}</p>
+    {% endif %}
+
+    {% for block in section.blocks %}
+      {% case block.type %}
+        {% when '@app' %}
+          {% render block %}
+        {% when 'free_shipping' %}
+          <p {{ block.shopify_attributes }}>{{ block.settings.message }}</p>
+        {% when 'urgency' %}
+          <p {{ block.shopify_attributes }}>{{ block.settings.message }}</p>
+      {% endcase %}
+    {% endfor %}
+  </aside>
+</section>
+
+{% schema %}
+{
+  "name": "Cart drawer",
+  "settings": [
+    { "type": "header", "content": "Typography" },
+    { "type": "range", "id": "body_size", "label": "Body text size", "min": 14, "max": 20, "step": 1, "default": 16 },
+    { "type": "header", "content": "Colors" },
+    { "type": "color", "id": "background_color", "label": "Background color", "default": "#F7F5F2" },
+    { "type": "color", "id": "text_color", "label": "Text color", "default": "#242628" },
+    { "type": "header", "content": "Spacing" },
+    { "type": "range", "id": "spacing_top", "label": "Top spacing", "min": 0, "max": 120, "step": 4, "default": 16 },
+    { "type": "range", "id": "spacing_bottom", "label": "Bottom spacing", "min": 0, "max": 120, "step": 4, "default": 16 }
+  ],
+  "blocks": [
+    { "type": "@app" },
+    {
+      "type": "free_shipping",
+      "name": "Free shipping progress",
+      "settings": [
+        { "type": "text", "id": "message", "label": "Message", "default": "Spend $25 more for free shipping." }
+      ]
+    },
+    {
+      "type": "urgency",
+      "name": "Cart urgency",
+      "settings": [
+        { "type": "text", "id": "message", "label": "Message", "default": "Popular items are selling quickly." }
+      ]
+    }
+  ],
+  "presets": [{ "name": "Cart drawer" }]
+}
+{% endschema %}

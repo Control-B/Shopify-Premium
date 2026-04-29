@@ -1,0 +1,30 @@
+{% if template.name == 'product' %}
+  <section
+    class="section-shell sticky-atc {% unless section.settings.show_on_mobile %}sticky-atc--desktop-only{% endunless %}"
+    aria-label="Sticky add to cart"
+    style="background: {{ section.settings.background_color }}; color: {{ section.settings.text_color }};"
+  >
+    <div>
+      <strong>{{ product.title }}</strong>
+      <span>{{ product.price | money }}</span>
+      {% form 'product', product %}
+        <input type="hidden" name="id" value="{{ product.selected_or_first_available_variant.id }}">
+        <button type="submit">{{ 'products.product.add_to_cart' | t }}</button>
+      {% endform %}
+    </div>
+  </section>
+{% endif %}
+
+{% schema %}
+{
+  "name": "Sticky ATC bar",
+  "settings": [
+    { "type": "header", "content": "Layout" },
+    { "type": "checkbox", "id": "show_on_mobile", "label": "Show on mobile", "default": true },
+    { "type": "header", "content": "Colors" },
+    { "type": "color", "id": "background_color", "label": "Background color", "default": "#F7F5F2" },
+    { "type": "color", "id": "text_color", "label": "Text color", "default": "#242628" }
+  ],
+  "presets": [{ "name": "Sticky ATC bar" }]
+}
+{% endschema %}

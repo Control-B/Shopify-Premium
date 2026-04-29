@@ -1,0 +1,6 @@
+{
+  "sections": {
+    "hero": { "type": "cinematic-hero", "settings": { "heading": "Collection" } }
+  },
+  "order": ["hero"]
+}

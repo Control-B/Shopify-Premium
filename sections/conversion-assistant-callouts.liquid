@@ -1,0 +1,28 @@
+<section class="section-shell" aria-label="Conversion callouts">
+  <ul>
+    {% for block in section.blocks %}
+      <li {{ block.shopify_attributes }}>
+        <strong>{{ block.settings.title }}</strong>
+        <p>{{ block.settings.text }}</p>
+      </li>
+    {% endfor %}
+  </ul>
+</section>
+
+{% schema %}
+{
+  "name": "Conversion assistant callouts",
+  "settings": [],
+  "blocks": [
+    {
+      "type": "callout",
+      "name": "Callout",
+      "settings": [
+        { "type": "text", "id": "title", "label": "Title", "default": "Need a second opinion?" },
+        { "type": "text", "id": "text", "label": "Text", "default": "Use concierge guidance before checkout." }
+      ]
+    }
+  ],
+  "presets": [{ "name": "Conversion assistant callouts" }]
+}
+{% endschema %}

@@ -1,0 +1,12 @@
+{
+  "current": {
+    "heading_font": "playfair_display_n4",
+    "body_font": "inter_n4",
+    "base_font_size": 16,
+    "color_text": "#242628",
+    "color_background": "#F7F5F2",
+    "color_accent": "#A58A67",
+    "container_max": 1280,
+    "enable_reduced_motion_support": true
+  }
+}

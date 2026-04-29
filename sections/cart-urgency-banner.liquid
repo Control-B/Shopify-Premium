@@ -1,0 +1,13 @@
+<section class="section-shell" aria-label="Cart urgency">
+  <p>{{ section.settings.message }}</p>
+</section>
+
+{% schema %}
+{
+  "name": "Cart urgency banner",
+  "settings": [
+    { "type": "text", "id": "message", "label": "Message", "default": "Popular items may sell out soon." }
+  ],
+  "presets": [{ "name": "Cart urgency banner" }]
+}
+{% endschema %}

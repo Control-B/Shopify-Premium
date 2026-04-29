@@ -1,0 +1,9 @@
+{
+  "sections": {
+    "hero": { "type": "split-value-hero", "settings": { "heading": "Lookbook" } },
+    "editorial": { "type": "lookbook-editorial", "settings": {} },
+    "shop_the_look": { "type": "shop-the-look-hotspots", "settings": {} },
+    "before_after": { "type": "before-after-gallery", "settings": {} }
+  },
+  "order": ["hero", "editorial", "shop_the_look", "before_after"]
+}

@@ -1,0 +1,55 @@
+<section
+  class="section-shell"
+  aria-label="Search results"
+  style="background: {{ section.settings.background_color }}; color: {{ section.settings.text_color }}; font-size: {{ section.settings.body_size }}px; padding-top: {{ section.settings.spacing_top }}px; padding-bottom: {{ section.settings.spacing_bottom }}px;"
+>
+  <h1>{{ section.settings.heading }}</h1>
+  <form action="{{ routes.search_url }}" method="get" role="search">
+    <label for="SearchInput">Search store</label>
+    <input
+      id="SearchInput"
+      type="search"
+      name="q"
+      value="{{ search.terms | escape }}"
+      autocomplete="off"
+      data-predictive-search-input
+      aria-controls="PredictiveSearchResults"
+      aria-expanded="false"
+    >
+    <button type="submit">Search</button>
+  </form>
+  <div id="PredictiveSearchResults" data-predictive-search-results aria-live="polite" hidden></div>
+
+  {% if search.performed %}
+    <p>{{ search.results_count }} result(s) for "{{ search.terms }}"</p>
+    <div class="search-grid">
+      {% for item in search.results %}
+        {% if item.object_type == 'product' %}
+          {% render 'product-card', product: item %}
+        {% else %}
+          <article>
+            <a href="{{ item.url }}">{{ item.title }}</a>
+          </article>
+        {% endif %}
+      {% endfor %}
+    </div>
+  {% endif %}
+</section>
+
+{% schema %}
+{
+  "name": "Main search",
+  "settings": [
+    { "type": "header", "content": "Content" },
+    { "type": "text", "id": "heading", "label": "Heading", "default": "Search" },
+    { "type": "header", "content": "Typography" },
+    { "type": "range", "id": "body_size", "label": "Body text size", "min": 14, "max": 20, "step": 1, "default": 16 },
+    { "type": "header", "content": "Colors" },
+    { "type": "color", "id": "background_color", "label": "Background color", "default": "#F7F5F2" },
+    { "type": "color", "id": "text_color", "label": "Text color", "default": "#242628" },
+    { "type": "header", "content": "Spacing" },
+    { "type": "range", "id": "spacing_top", "label": "Top spacing", "min": 0, "max": 120, "step": 4, "default": 24 },
+    { "type": "range", "id": "spacing_bottom", "label": "Bottom spacing", "min": 0, "max": 120, "step": 4, "default": 24 }
+  ]
+}
+{% endschema %}

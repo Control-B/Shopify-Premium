@@ -1,0 +1,31 @@
+<section class="section-shell" aria-label="Material details">
+  <h2>{{ section.settings.heading }}</h2>
+  {% for block in section.blocks %}
+    <button type="button" data-toggle-target="material-tab-{{ block.id }}" aria-expanded="false" {{ block.shopify_attributes }}>
+      {{ block.settings.title }}
+    </button>
+    <div id="material-tab-{{ block.id }}" hidden>
+      {{ block.settings.content }}
+    </div>
+  {% endfor %}
+</section>
+
+{% schema %}
+{
+  "name": "Ingredients material tabs",
+  "settings": [
+    { "type": "text", "id": "heading", "label": "Heading", "default": "Fabric and material details" }
+  ],
+  "blocks": [
+    {
+      "type": "tab",
+      "name": "Tab",
+      "settings": [
+        { "type": "text", "id": "title", "label": "Title", "default": "Materials" },
+        { "type": "richtext", "id": "content", "label": "Content", "default": "<p>Premium recycled fibers with supportive stretch.</p>" }
+      ]
+    }
+  ],
+  "presets": [{ "name": "Ingredients material tabs" }]
+}
+{% endschema %}

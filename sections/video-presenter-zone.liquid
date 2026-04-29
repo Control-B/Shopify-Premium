@@ -1,0 +1,18 @@
+<section class="section-shell" aria-label="Video presenter">
+  <h2>{{ section.settings.heading }}</h2>
+  {% if section.settings.video_url != blank %}
+    <a href="{{ section.settings.video_url }}">{{ section.settings.video_label }}</a>
+  {% endif %}
+</section>
+
+{% schema %}
+{
+  "name": "Video presenter zone",
+  "settings": [
+    { "type": "text", "id": "heading", "label": "Heading", "default": "Watch fit and styling walkthrough" },
+    { "type": "url", "id": "video_url", "label": "Video URL" },
+    { "type": "text", "id": "video_label", "label": "Video link label", "default": "Play video guide" }
+  ],
+  "presets": [{ "name": "Video presenter zone" }]
+}
+{% endschema %}

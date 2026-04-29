@@ -1,0 +1,7 @@
+{
+  "sections": {
+    "hero": { "type": "split-value-hero", "settings": { "heading": "Shop collection" } },
+    "main": { "type": "main-collection", "settings": {} }
+  },
+  "order": ["hero", "main"]
+}

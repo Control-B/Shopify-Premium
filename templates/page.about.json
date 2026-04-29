@@ -1,0 +1,10 @@
+{
+  "sections": {
+    "hero": { "type": "split-value-hero", "settings": { "heading": "Our story" } },
+    "values": { "type": "brand-values-grid", "settings": { "heading": "Our values" } },
+    "stories": { "type": "testimonials-story", "settings": { "heading": "Community stories" } },
+    "press": { "type": "press-mentions", "settings": {} },
+    "locator": { "type": "store-locator-cta", "settings": {} }
+  },
+  "order": ["hero", "values", "stories", "press", "locator"]
+}

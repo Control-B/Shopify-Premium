@@ -1,0 +1,13 @@
+<section class="section-shell" aria-label="Free shipping progress">
+  <p>{{ section.settings.message }}</p>
+</section>
+
+{% schema %}
+{
+  "name": "Free shipping progress",
+  "settings": [
+    { "type": "text", "id": "message", "label": "Message", "default": "You are $25 away from free shipping." }
+  ],
+  "presets": [{ "name": "Free shipping progress" }]
+}
+{% endschema %}

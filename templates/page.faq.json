@@ -1,0 +1,7 @@
+{
+  "sections": {
+    "hero": { "type": "split-value-hero", "settings": { "heading": "FAQ" } },
+    "faq": { "type": "faq-accordion", "settings": {} }
+  },
+  "order": ["hero", "faq"]
+}

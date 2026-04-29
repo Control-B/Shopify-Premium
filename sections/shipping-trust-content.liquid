@@ -1,0 +1,17 @@
+<section class="section-shell" aria-label="Shipping and trust">
+  <h2>{{ section.settings.heading }}</h2>
+  <p>{{ section.settings.primary }}</p>
+  <p>{{ section.settings.secondary }}</p>
+</section>
+
+{% schema %}
+{
+  "name": "Shipping trust content",
+  "settings": [
+    { "type": "text", "id": "heading", "label": "Heading", "default": "Shipping and trust" },
+    { "type": "text", "id": "primary", "label": "Primary message", "default": "Fast tracked shipping and easy returns." },
+    { "type": "text", "id": "secondary", "label": "Secondary message", "default": "Dedicated support available before and after purchase." }
+  ],
+  "presets": [{ "name": "Shipping trust content" }]
+}
+{% endschema %}

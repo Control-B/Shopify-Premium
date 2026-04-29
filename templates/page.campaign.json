@@ -1,0 +1,11 @@
+{
+  "sections": {
+    "hero": { "type": "campaign-hero", "settings": { "heading": "Campaign" } },
+    "countdown": { "type": "countdown-offer-banner", "settings": {} },
+    "before_after": { "type": "before-after-gallery", "settings": {} },
+    "hotspot_story": { "type": "image-hotspot-story", "settings": {} },
+    "ugc": { "type": "ugc-gallery", "settings": {} },
+    "assistant": { "type": "guided-shopping-assistant", "settings": {} }
+  },
+  "order": ["hero", "countdown", "before_after", "hotspot_story", "ugc", "assistant"]
+}

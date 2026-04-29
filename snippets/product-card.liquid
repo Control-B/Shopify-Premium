@@ -1,0 +1,17 @@
+<article class="product-card">
+  <a href="{{ product.url }}" class="product-card__link">
+    {% if product.featured_image %}
+      {{
+        product.featured_image
+        | image_url: width: 720
+        | image_tag:
+          loading: 'lazy',
+          widths: '240,360,540,720',
+          sizes: '(min-width: 768px) 25vw, 50vw',
+          alt: product.title
+      }}
+    {% endif %}
+    <h3>{{ product.title }}</h3>
+    <p>{{ product.price | money }}</p>
+  </a>
+</article>

@@ -1,0 +1,67 @@
+<section
+  class="section-shell"
+  aria-label="Collection products"
+  style="background: {{ section.settings.background_color }}; color: {{ section.settings.text_color }}; padding-top: {{ section.settings.spacing_top }}px; padding-bottom: {{ section.settings.spacing_bottom }}px;"
+>
+  <header>
+    <h1>{{ collection.title }}</h1>
+    {% if section.settings.show_description and collection.description != blank %}
+      <div>{{ collection.description }}</div>
+    {% endif %}
+  </header>
+
+  <div class="collection-toolbar" role="region" aria-label="Collection controls">
+    <form method="get" action="{{ collection.url }}">
+      <label for="SortBy">Sort by</label>
+      <select id="SortBy" name="sort_by">
+        {% for option in collection.sort_options %}
+          <option value="{{ option.value }}" {% if option.value == collection.sort_by %}selected{% endif %}>{{ option.name }}</option>
+        {% endfor %}
+      </select>
+    </form>
+    <div role="list" aria-label="Active filters">
+      {% assign active_filter_count = 0 %}
+      {% for filter in collection.filters %}
+        {% for active_value in filter.active_values %}
+          {% assign active_filter_count = active_filter_count | plus: 1 %}
+          <a role="listitem" href="{{ active_value.url_to_remove }}">{{ active_value.label }}</a>
+        {% endfor %}
+      {% endfor %}
+      {% if active_filter_count > 0 %}
+        <a href="{{ collection.url }}">Clear all</a>
+      {% endif %}
+    </div>
+  </div>
+
+  {% paginate collection.products by 24 %}
+    <div class="collection-grid">
+      {% for product in collection.products %}
+        {% render 'product-card', product: product %}
+      {% else %}
+        <p>No products found.</p>
+      {% endfor %}
+    </div>
+
+    {% if paginate.pages > 1 %}
+      {{ paginate | default_pagination }}
+    {% endif %}
+  {% endpaginate %}
+</section>
+
+{% schema %}
+{
+  "name": "Main collection",
+  "settings": [
+    { "type": "header", "content": "Content" },
+    { "type": "checkbox", "id": "show_description", "label": "Show collection description", "default": true },
+    { "type": "header", "content": "Layout" },
+    { "type": "range", "id": "columns_desktop", "label": "Desktop columns", "min": 2, "max": 5, "step": 1, "default": 4 },
+    { "type": "header", "content": "Colors" },
+    { "type": "color", "id": "background_color", "label": "Background color", "default": "#F7F5F2" },
+    { "type": "color", "id": "text_color", "label": "Text color", "default": "#242628" },
+    { "type": "header", "content": "Spacing" },
+    { "type": "range", "id": "spacing_top", "label": "Top spacing", "min": 0, "max": 96, "step": 4, "default": 32 },
+    { "type": "range", "id": "spacing_bottom", "label": "Bottom spacing", "min": 0, "max": 96, "step": 4, "default": 32 }
+  ]
+}
+{% endschema %}

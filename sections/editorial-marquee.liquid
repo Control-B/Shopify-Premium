@@ -1,0 +1,24 @@
+<section
+  class="section-shell"
+  aria-label="Editorial marquee"
+  style="background: {{ section.settings.background_color }}; color: {{ section.settings.text_color }}; padding-top: {{ section.settings.spacing_top }}px; padding-bottom: {{ section.settings.spacing_bottom }}px;"
+>
+  <p>{{ section.settings.text }}</p>
+</section>
+
+{% schema %}
+{
+  "name": "Editorial marquee",
+  "settings": [
+    { "type": "header", "content": "Content" },
+    { "type": "text", "id": "text", "label": "Text", "default": "Luxury swimwear designed for confidence, comfort, and movement." },
+    { "type": "header", "content": "Colors" },
+    { "type": "color", "id": "background_color", "label": "Background color", "default": "#242628" },
+    { "type": "color", "id": "text_color", "label": "Text color", "default": "#F7F5F2" },
+    { "type": "header", "content": "Spacing" },
+    { "type": "range", "id": "spacing_top", "label": "Top spacing", "min": 0, "max": 120, "step": 4, "default": 16 },
+    { "type": "range", "id": "spacing_bottom", "label": "Bottom spacing", "min": 0, "max": 120, "step": 4, "default": 16 }
+  ],
+  "presets": [{ "name": "Editorial marquee" }]
+}
+{% endschema %}
