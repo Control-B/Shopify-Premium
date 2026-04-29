@@ -1,7 +1,15 @@
 {
   "sections": {
-    "main": { "type": "main-search", "settings": {} },
-    "callouts": { "type": "conversion-assistant-callouts", "settings": {} }
+    "main": { "type": "main-search", "settings": { "heading": "Search Aureline" } },
+    "callouts": {
+      "type": "conversion-assistant-callouts",
+      "settings": {},
+      "blocks": {
+        "search_callout_1": { "type": "callout", "settings": { "title": "Search by destination", "text": "Try terms like \"resort\", \"poolside\", or \"honeymoon\"." } },
+        "search_callout_2": { "type": "callout", "settings": { "title": "Search by fit", "text": "Try \"supportive\", \"full coverage\", or \"minimal\"." } }
+      },
+      "block_order": ["search_callout_1", "search_callout_2"]
+    }
   },
   "order": ["main", "callouts"]
 }

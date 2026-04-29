@@ -1,11 +1,17 @@
 {
   "sections": {
-    "hero": { "type": "campaign-hero", "settings": { "heading": "Campaign" } },
-    "countdown": { "type": "countdown-offer-banner", "settings": {} },
-    "before_after": { "type": "before-after-gallery", "settings": {} },
-    "hotspot_story": { "type": "image-hotspot-story", "settings": {} },
-    "ugc": { "type": "ugc-gallery", "settings": {} },
-    "assistant": { "type": "guided-shopping-assistant", "settings": {} }
+    "hero": {
+      "type": "campaign-hero",
+      "settings": {
+        "heading": "Summer Capsule 26",
+        "copy": "A limited collection built around sculpted silhouettes, ocean-inspired hues, and refined resort layers."
+      }
+    },
+    "countdown": { "type": "countdown-offer-banner", "settings": { "heading": "Campaign access ends soon", "offer_text": "Unlock launch pricing while the capsule is available.", "end_date": "2026-06-30 23:59" } },
+    "before_after": { "type": "before-after-gallery", "settings": { "heading": "From beach-hour to dinner-hour" } },
+    "hotspot_story": { "type": "image-hotspot-story", "settings": { "heading": "Campaign details up close" } },
+    "ugc": { "type": "ugc-gallery", "settings": { "heading": "Campaign looks in the wild" } },
+    "assistant": { "type": "guided-shopping-assistant", "settings": { "heading": "Build your summer capsule", "description": "Get a personalized set of 3-5 pieces based on destination and support preferences." } }
   },
   "order": ["hero", "countdown", "before_after", "hotspot_story", "ugc", "assistant"]
 }

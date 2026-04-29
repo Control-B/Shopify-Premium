@@ -1,7 +1,20 @@
 {
   "sections": {
-    "hero": { "type": "split-value-hero", "settings": { "heading": "Contact us" } },
-    "trust": { "type": "shipping-trust-content", "settings": {} }
+    "hero": {
+      "type": "split-value-hero",
+      "settings": {
+        "heading": "Contact Aureline concierge",
+        "body": "Questions about sizing, shipping, or campaign availability? Our team replies quickly."
+      }
+    },
+    "trust": {
+      "type": "shipping-trust-content",
+      "settings": {
+        "heading": "Support hours",
+        "primary": "Mon-Fri, 9am-6pm EST",
+        "secondary": "Average response time under 1 business day."
+      }
+    }
   },
   "order": ["hero", "trust"]
 }

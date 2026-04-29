@@ -1,10 +1,18 @@
 {
   "sections": {
-    "main": { "type": "main-cart", "settings": {} },
+    "main": { "type": "main-cart", "settings": { "heading": "Your cart" } },
     "drawer": { "type": "cart-drawer", "settings": {} },
-    "shipping_progress": { "type": "free-shipping-progress", "settings": {} },
-    "urgency": { "type": "cart-urgency-banner", "settings": {} },
-    "assistant": { "type": "conversion-assistant-callouts", "settings": {} }
+    "shipping_progress": { "type": "free-shipping-progress", "settings": { "message": "You are $25 away from complimentary express shipping." } },
+    "urgency": { "type": "cart-urgency-banner", "settings": { "message": "Your selected styles are trending and may sell out soon." } },
+    "assistant": {
+      "type": "conversion-assistant-callouts",
+      "settings": {},
+      "blocks": {
+        "callout_1": { "type": "callout", "settings": { "title": "Need sizing reassurance?", "text": "Use fit concierge before checkout for confidence." } },
+        "callout_2": { "type": "callout", "settings": { "title": "Travel soon?", "text": "Choose expedited shipping at checkout for faster delivery." } }
+      },
+      "block_order": ["callout_1", "callout_2"]
+    }
   },
   "order": ["main", "drawer", "shipping_progress", "urgency", "assistant"]
 }

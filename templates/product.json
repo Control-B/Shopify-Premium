@@ -1,12 +1,36 @@
 {
   "sections": {
     "main": { "type": "main-product", "settings": {} },
-    "bundles": { "type": "product-bundles", "settings": {} },
-    "upsell": { "type": "product-upsell-blocks", "settings": {} },
-    "materials": { "type": "ingredients-material-tabs", "settings": {} },
-    "shipping": { "type": "shipping-trust-content", "settings": {} },
+    "bundles": { "type": "product-bundles", "settings": { "heading": "Complete the resort look" } },
+    "upsell": { "type": "product-upsell-blocks", "settings": { "heading": "Pair it with" } },
+    "materials": {
+      "type": "ingredients-material-tabs",
+      "settings": { "heading": "Fabric, care, and construction" },
+      "blocks": {
+        "tab_1": { "type": "tab", "settings": { "title": "Materials", "content": "<p>Premium recycled nylon blend with adaptive stretch and soft lining.</p>" } },
+        "tab_2": { "type": "tab", "settings": { "title": "Care", "content": "<p>Cold hand wash, dry flat in shade, avoid rough surfaces.</p>" } },
+        "tab_3": { "type": "tab", "settings": { "title": "Fit notes", "content": "<p>Designed for supportive hold. Size up if you prefer a relaxed feel.</p>" } }
+      },
+      "block_order": ["tab_1", "tab_2", "tab_3"]
+    },
+    "shipping": {
+      "type": "shipping-trust-content",
+      "settings": {
+        "heading": "Shipping and trust",
+        "primary": "Fast, tracked shipping and 30-day easy returns.",
+        "secondary": "Fit concierge support available before and after purchase."
+      }
+    },
     "sticky": { "type": "sticky-atc-bar", "settings": {} },
-    "faq": { "type": "faq-accordion", "settings": {} }
+    "faq": {
+      "type": "faq-accordion",
+      "settings": { "heading": "Product questions" },
+      "blocks": {
+        "faq_1": { "type": "item", "settings": { "question": "How do I choose my size?", "answer": "<p>Use the fit guide and compare with your preferred support level. Contact concierge for personalized help.</p>" } },
+        "faq_2": { "type": "item", "settings": { "question": "Can I return swimwear?", "answer": "<p>Yes. Unworn items with hygiene protection can be returned within 30 days.</p>" } }
+      },
+      "block_order": ["faq_1", "faq_2"]
+    }
   },
   "order": ["main", "bundles", "upsell", "materials", "shipping", "sticky", "faq"]
 }

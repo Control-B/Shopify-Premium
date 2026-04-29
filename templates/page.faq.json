@@ -1,7 +1,22 @@
 {
   "sections": {
-    "hero": { "type": "split-value-hero", "settings": { "heading": "FAQ" } },
-    "faq": { "type": "faq-accordion", "settings": {} }
+    "hero": {
+      "type": "split-value-hero",
+      "settings": {
+        "heading": "Frequently asked questions",
+        "body": "Everything you need to know about fit, care, shipping, and returns."
+      }
+    },
+    "faq": {
+      "type": "faq-accordion",
+      "settings": { "heading": "FAQs" },
+      "blocks": {
+        "faq_1": { "type": "item", "settings": { "question": "How should swimwear fit?", "answer": "<p>A snug fit is expected. If between sizes and you prefer less compression, size up.</p>" } },
+        "faq_2": { "type": "item", "settings": { "question": "Do you ship internationally?", "answer": "<p>Yes. Shipping rates and timelines are shown at checkout by market.</p>" } },
+        "faq_3": { "type": "item", "settings": { "question": "What is your return policy?", "answer": "<p>Eligible items can be returned within 30 days in original condition.</p>" } }
+      },
+      "block_order": ["faq_1", "faq_2", "faq_3"]
+    }
   },
   "order": ["hero", "faq"]
 }
