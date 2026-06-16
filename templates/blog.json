@@ -1,6 +1,39 @@
 {
   "sections": {
-    "hero": { "type": "cinematic-hero", "settings": { "heading": "Collection" } }
+    "hero": {
+      "type": "split-value-hero",
+      "settings": {
+        "heading": "Aureline Journal",
+        "body": "Travel notes, fit education, and style guidance from the coast."
+      }
+    },
+    "marquee": {
+      "type": "editorial-marquee",
+      "settings": {
+        "text": "Read. Style. Shop with confidence."
+      }
+    },
+    "callouts": {
+      "type": "conversion-assistant-callouts",
+      "settings": {},
+      "blocks": {
+        "blog_callout_1": {
+          "type": "callout",
+          "settings": {
+            "title": "Shop from stories",
+            "text": "Each journal post can link directly to featured styles."
+          }
+        },
+        "blog_callout_2": {
+          "type": "callout",
+          "settings": {
+            "title": "Fit-first education",
+            "text": "Help shoppers choose confidently before they add to cart."
+          }
+        }
+      },
+      "block_order": ["blog_callout_1", "blog_callout_2"]
+    }
   },
-  "order": ["hero"]
+  "order": ["hero", "marquee", "callouts"]
 }

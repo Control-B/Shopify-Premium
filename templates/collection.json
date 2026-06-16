@@ -1,7 +1,18 @@
 {
   "sections": {
-    "hero": { "type": "split-value-hero", "settings": { "heading": "Shop collection" } },
-    "main": { "type": "main-collection", "settings": {} }
+    "hero": {
+      "type": "split-value-hero",
+      "settings": {
+        "heading": "Shop resort-ready swimwear",
+        "body": "Explore sculpted one-pieces, elevated bikini sets, and coordinated layers for every coastline."
+      }
+    },
+    "main": {
+      "type": "main-collection",
+      "settings": {
+        "show_description": true
+      }
+    }
   },
   "order": ["hero", "main"]
 }

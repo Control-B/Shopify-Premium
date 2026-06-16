@@ -1,10 +1,25 @@
 {
   "sections": {
-    "hero": { "type": "split-value-hero", "settings": { "heading": "Our story" } },
-    "values": { "type": "brand-values-grid", "settings": { "heading": "Our values" } },
+    "hero": {
+      "type": "split-value-hero",
+      "settings": {
+        "heading": "Born from the idea that support and style belong together.",
+        "body": "Aureline creates elevated swim essentials that move seamlessly from shoreline mornings to sunset dinners."
+      }
+    },
+    "values": {
+      "type": "brand-values-grid",
+      "settings": { "heading": "What we stand for" },
+      "blocks": {
+        "value_1": { "type": "value", "settings": { "title": "Intentional design", "text": "Each silhouette is fit-tested for flattering support and comfort." } },
+        "value_2": { "type": "value", "settings": { "title": "Responsible materials", "text": "We prioritize recycled and long-wear fabrics whenever possible." } },
+        "value_3": { "type": "value", "settings": { "title": "Confidence-first shopping", "text": "Fit concierge support reduces uncertainty and returns." } }
+      },
+      "block_order": ["value_1", "value_2", "value_3"]
+    },
     "stories": { "type": "testimonials-story", "settings": { "heading": "Community stories" } },
-    "press": { "type": "press-mentions", "settings": {} },
-    "locator": { "type": "store-locator-cta", "settings": {} }
+    "press": { "type": "press-mentions", "settings": { "heading": "Aureline in the press" } },
+    "locator": { "type": "store-locator-cta", "settings": { "heading": "Visit us offline", "text": "Discover stockists, seasonal pop-ups, and private appointments." } }
   },
   "order": ["hero", "values", "stories", "press", "locator"]
 }

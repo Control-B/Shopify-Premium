@@ -1,6 +1,39 @@
 {
   "sections": {
-    "hero": { "type": "cinematic-hero", "settings": { "heading": "Collection" } }
+    "hero": {
+      "type": "split-value-hero",
+      "settings": {
+        "heading": "We couldn't find that page.",
+        "body": "Try our latest collection or use search to discover styles you'll love."
+      }
+    },
+    "search_help": {
+      "type": "main-search",
+      "settings": {
+        "heading": "Search the store"
+      }
+    },
+    "recovery": {
+      "type": "conversion-assistant-callouts",
+      "settings": {},
+      "blocks": {
+        "recover_1": {
+          "type": "callout",
+          "settings": {
+            "title": "Shop new arrivals",
+            "text": "Discover our latest swim and resort essentials."
+          }
+        },
+        "recover_2": {
+          "type": "callout",
+          "settings": {
+            "title": "Need help finding something?",
+            "text": "Contact concierge for quick product guidance."
+          }
+        }
+      },
+      "block_order": ["recover_1", "recover_2"]
+    }
   },
-  "order": ["hero"]
+  "order": ["hero", "search_help", "recovery"]
 }

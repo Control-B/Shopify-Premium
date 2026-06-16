@@ -1,23 +1,126 @@
 {
   "sections": {
-    "marquee": { "type": "editorial-marquee", "settings": {} },
-    "hero": { "type": "cinematic-hero", "settings": {} },
-    "split": { "type": "split-value-hero", "settings": {} },
-    "countdown": { "type": "countdown-offer-banner", "settings": {} },
-    "trust": { "type": "trust-proof-strip", "settings": {} },
-    "features": { "type": "feature-grid-conversion", "settings": {} },
-    "comparison": { "type": "comparison-table", "settings": {} },
-    "stories": { "type": "testimonials-story", "settings": {} },
-    "ugc": { "type": "ugc-gallery", "settings": {} },
-    "look": { "type": "shop-the-look-hotspots", "settings": {} },
-    "hotspot_story": { "type": "image-hotspot-story", "settings": {} },
-    "editorial": { "type": "lookbook-editorial", "settings": {} },
-    "press": { "type": "press-mentions", "settings": {} },
-    "store_locator": { "type": "store-locator-cta", "settings": {} },
+    "marquee": {
+      "type": "editorial-marquee",
+      "settings": {
+        "text": "Aureline Swim | Sculpted resortwear for confident movement."
+      }
+    },
+    "hero": {
+      "type": "cinematic-hero",
+      "settings": {
+        "heading": "Resort silhouettes, engineered for confidence.",
+        "subheading": "Premium swimwear with sculpted support, luxury materials, and effortless coastal styling.",
+        "cta_label": "Shop new collection"
+      }
+    },
+    "split": {
+      "type": "split-value-hero",
+      "settings": {
+        "heading": "Designed to move from swim to sunset.",
+        "body": "Build a capsule wardrobe with one-pieces, bikini sets, and elevated cover-ups made to flatter every itinerary."
+      }
+    },
+    "countdown": {
+      "type": "countdown-offer-banner",
+      "settings": {
+        "heading": "48-hour launch privilege",
+        "offer_text": "Enjoy complimentary express shipping on your first order.",
+        "end_date": "2026-05-31 23:59"
+      }
+    },
+    "trust": {
+      "type": "trust-proof-strip",
+      "settings": {},
+      "blocks": {
+        "trust_1": { "type": "item", "settings": { "title": "Free shipping over $100", "caption": "Tracked delivery in 3-5 days" } },
+        "trust_2": { "type": "item", "settings": { "title": "30-day easy returns", "caption": "Try confidently at home" } },
+        "trust_3": { "type": "item", "settings": { "title": "Fit concierge support", "caption": "Personalized sizing guidance" } }
+      },
+      "block_order": ["trust_1", "trust_2", "trust_3"]
+    },
+    "features": {
+      "type": "feature-grid-conversion",
+      "settings": { "heading": "Why shoppers convert with Aureline" },
+      "blocks": {
+        "feature_1": { "type": "feature", "settings": { "title": "Sculpt-support construction", "text": "Precision paneling balances support and comfort." } },
+        "feature_2": { "type": "feature", "settings": { "title": "Premium quick-dry fabrics", "text": "Soft hand-feel with resilient stretch recovery." } },
+        "feature_3": { "type": "feature", "settings": { "title": "Editorial fit education", "text": "Transparent fit notes reduce sizing uncertainty." } }
+      },
+      "block_order": ["feature_1", "feature_2", "feature_3"]
+    },
+    "comparison": {
+      "type": "comparison-table",
+      "settings": {
+        "heading": "Choose your fit profile",
+        "column_one": "Sculpt Line",
+        "column_two": "Ease Line"
+      },
+      "blocks": {
+        "row_1": { "type": "row", "settings": { "feature": "Compression", "value_one": "Medium-high", "value_two": "Light-medium" } },
+        "row_2": { "type": "row", "settings": { "feature": "Coverage", "value_one": "Classic", "value_two": "Relaxed" } },
+        "row_3": { "type": "row", "settings": { "feature": "Best for", "value_one": "Active swim days", "value_two": "Resort lounging" } }
+      },
+      "block_order": ["row_1", "row_2", "row_3"]
+    },
+    "stories": {
+      "type": "testimonials-story",
+      "settings": { "heading": "Loved by travelers and beach minimalists" },
+      "blocks": {
+        "quote_1": { "type": "quote", "settings": { "quote": "Best fit I have found in years. Supportive without feeling restrictive.", "author": "Naomi, Los Angeles" } },
+        "quote_2": { "type": "quote", "settings": { "quote": "I packed three looks and wore them all week in Tulum.", "author": "Ari, New York" } }
+      },
+      "block_order": ["quote_1", "quote_2"]
+    },
+    "ugc": { "type": "ugc-gallery", "settings": { "heading": "Seen on #AurelineCoast" } },
+    "look": { "type": "shop-the-look-hotspots", "settings": { "heading": "Shop the coastal set" } },
+    "hotspot_story": { "type": "image-hotspot-story", "settings": { "heading": "Inside the collection details" } },
+    "editorial": {
+      "type": "lookbook-editorial",
+      "settings": {
+        "heading": "Resort journal",
+        "body": "From early swims to golden hour dinners, discover curated looks for every destination."
+      }
+    },
+    "press": {
+      "type": "press-mentions",
+      "settings": { "heading": "Featured by editors" },
+      "blocks": {
+        "mention_1": { "type": "mention", "settings": { "publication": "Coastal Edit", "quote": "A standout luxury swim label with smart fit architecture." } },
+        "mention_2": { "type": "mention", "settings": { "publication": "Resort Weekly", "quote": "Aureline nails premium essentials for warm-weather capsules." } }
+      },
+      "block_order": ["mention_1", "mention_2"]
+    },
+    "store_locator": {
+      "type": "store-locator-cta",
+      "settings": {
+        "heading": "Prefer to try in person?",
+        "text": "Visit our partner boutiques and seasonal pop-ups.",
+        "link_label": "Find locations"
+      }
+    },
     "featured": { "type": "featured-product", "settings": {} },
-    "assistant": { "type": "ai-concierge-zone", "settings": {} },
-    "guided": { "type": "guided-shopping-assistant", "settings": {} },
-    "video": { "type": "video-presenter-zone", "settings": {} }
+    "assistant": {
+      "type": "ai-concierge-zone",
+      "settings": {
+        "heading": "Need help choosing your fit?",
+        "description": "Activate your concierge assistant to recommend styles by destination, support level, and coverage."
+      }
+    },
+    "guided": {
+      "type": "guided-shopping-assistant",
+      "settings": {
+        "heading": "Take the 60-second style quiz",
+        "description": "Get a personalized edit of silhouettes and color stories."
+      }
+    },
+    "video": {
+      "type": "video-presenter-zone",
+      "settings": {
+        "heading": "Watch our fit and styling walkthrough",
+        "video_label": "Play resort styling guide"
+      }
+    }
   },
   "order": ["marquee", "hero", "split", "countdown", "trust", "features", "comparison", "stories", "ugc", "look", "hotspot_story", "editorial", "press", "featured", "assistant", "guided", "video", "store_locator"]
 }
